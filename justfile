@@ -14,7 +14,7 @@ up:
       echo "llmfix already running (pid $(cat logs/llmfix.pid))"; exit 0
     fi
     if ! curl -sf -m 2 "${AI_GATEWAY_URL:-http://127.0.0.1:4001/v1}/models" >/dev/null 2>&1; then
-      echo "warning: ai-gateway not reachable at ${AI_GATEWAY_URL:-http://127.0.0.1:4001/v1} — start it with: cd ../../ai-gateway && just up"
+      echo "warning: ai-gateway not reachable at ${AI_GATEWAY_URL:-http://127.0.0.1:4001/v1} — start it with: cd ../ai-gateway && just up"
     fi
     nohup uv run llmfix_linux.py >> logs/llmfix.log 2>&1 &
     echo $! > logs/llmfix.pid
@@ -46,7 +46,7 @@ status:
       echo "llmfix: not running"
     fi
     curl -sf -m 2 "${AI_GATEWAY_URL:-http://127.0.0.1:4001/v1}/models" >/dev/null 2>&1 \
-      && echo "ai-gateway: up" || echo "ai-gateway: DOWN — cd ../../ai-gateway && just up"
+      && echo "ai-gateway: up" || echo "ai-gateway: DOWN — cd ../ai-gateway && just up"
 
 # tail the daemon's log
 logs:

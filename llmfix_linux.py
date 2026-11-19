@@ -214,7 +214,7 @@ def llm(inp: str, model: str = MODEL):
         return res
     except Exception as e:
         log.error(f"LLM failed: {e}")
-        log.error(f"Is the ai-gateway up? Try: cd ../../ai-gateway && just up   (or 'just heal-token' if the Claude token wedged)")
+        log.error(f"Is the ai-gateway up? Try: cd ../ai-gateway && just up   (or 'just heal-token' if the Claude token wedged)")
         raise
 
 def copy_selection():
